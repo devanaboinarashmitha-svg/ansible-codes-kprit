@@ -7,3 +7,23 @@
       ansible.builtin.yum:
         name: httpd
         state: present
+
+    - name: start and enable apache service
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: create index.html file
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        content: |
+          <html>
+          <head>
+            <title>KPRIT</title>
+          </head>
+          <body>
+            <h1>KPRIT College</h1>
+            <h2>Ghatkesar, Hyderabad</h2>
+          </body>
+          </html>
